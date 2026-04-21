@@ -1,1 +1,1467 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElimuHub - Jifunze, Pima, Stawi</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --green-dark: #0f4a2d;
+    --gold: #c8960c;
+    --gold-light: #fef9e7;
+    --navy: #1a2744;
+    --navy-light: #e8ecf5;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --bg: #f4f6f0;
+    --white: #ffffff;
+    --text: #1a2744;
+    --muted: #6b7a8d;
+    --border: #dde3d5;
+    --card: #ffffff;
+    --shadow: 0 2px 12px rgba(26,39,68,0.08);
+    --radius: 12px;
+    --font: 'Sora', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
 
+  /* TOPBAR */
+  .topbar { background: var(--navy); color: white; padding: 8px 20px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .topbar-notif { display: flex; gap: 16px; align-items: center; }
+  .notif-badge { background: var(--gold); color: var(--navy); padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+  /* NAVBAR */
+  nav { background: var(--white); border-bottom: 2px solid var(--green); padding: 0 24px; display: flex; justify-content: space-between; align-items: center; height: 64px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+  .logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .logo-icon { width: 38px; height: 38px; background: var(--green); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .logo-text { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; }
+  .logo-text span { color: var(--green); }
+  .nav-links { display: flex; gap: 4px; align-items: center; }
+  .nav-link { padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.2s; border: none; background: none; }
+  .nav-link:hover, .nav-link.active { background: var(--green-light); color: var(--green); }
+  .nav-right { display: flex; gap: 8px; align-items: center; }
+  .btn { padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; font-family: var(--font); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--green); color: var(--green); }
+  .btn-outline:hover { background: var(--green-light); }
+  .btn-primary { background: var(--green); color: white; }
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .btn-gold { background: var(--gold); color: white; }
+  .btn-gold:hover { background: #a07808; transform: translateY(-1px); }
+  .btn-danger { background: var(--red); color: white; }
+  .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+  /* PAGES */
+  .page { display: none; min-height: calc(100vh - 120px); }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--navy) 0%, #2d4a8a 60%, var(--green-dark) 100%); color: white; padding: 80px 24px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0, rgba(255,255,255,0.02) 1px, transparent 0, transparent 50%); background-size: 20px 20px; }
+  .hero-badge { display: inline-block; background: rgba(200,150,12,0.2); border: 1px solid var(--gold); color: var(--gold); padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 20px; }
+  .hero h1 { font-size: 52px; font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { font-size: 18px; opacity: 0.85; max-width: 600px; margin: 0 auto 32px; line-height: 1.6; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 40px; justify-content: center; margin-top: 60px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-size: 32px; font-weight: 700; color: var(--gold); }
+  .hero-stat-label { font-size: 12px; opacity: 0.7; margin-top: 2px; }
+
+  /* SECTIONS */
+  .section { padding: 60px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-title { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .section-sub { color: var(--muted); margin-bottom: 32px; font-size: 15px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+
+  /* CARDS */
+  .card { background: var(--card); border-radius: var(--radius); padding: 24px; border: 1px solid var(--border); box-shadow: var(--shadow); transition: all 0.25s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,39,68,0.12); }
+  .card-sm { padding: 16px; }
+  .subject-card { cursor: pointer; }
+  .subject-icon { font-size: 36px; margin-bottom: 12px; }
+  .subject-name { font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+  .subject-meta { color: var(--muted); font-size: 13px; }
+  .subject-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-top: 8px; }
+  .badge-primary { background: var(--green-light); color: var(--green); }
+  .badge-secondary { background: var(--navy-light); color: var(--navy); }
+  .badge-gold { background: var(--gold-light); color: var(--gold); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+
+  /* PLAN CARDS */
+  .plan-card { border: 2px solid var(--border); border-radius: var(--radius); padding: 28px; text-align: center; position: relative; transition: all 0.25s; cursor: pointer; }
+  .plan-card:hover { border-color: var(--green); transform: translateY(-3px); }
+  .plan-card.featured { border-color: var(--gold); background: linear-gradient(135deg, #fffdf5, #fff9e6); }
+  .plan-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: white; padding: 4px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .plan-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .plan-price { font-size: 40px; font-weight: 700; color: var(--green); }
+  .plan-price span { font-size: 16px; color: var(--muted); font-weight: 400; }
+  .plan-features { list-style: none; margin: 20px 0; text-align: left; }
+  .plan-features li { padding: 6px 0; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .plan-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+  /* EXAM */
+  .exam-container { max-width: 800px; margin: 0 auto; padding: 24px; }
+  .exam-header { background: var(--navy); color: white; border-radius: var(--radius); padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .timer { font-size: 28px; font-weight: 700; color: var(--gold); font-family: monospace; }
+  .timer.warning { color: #ff6b6b; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+  .progress-bar { height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; margin-top: 8px; }
+  .progress-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.3s; }
+  .question-card { background: var(--white); border-radius: var(--radius); padding: 28px; margin-bottom: 16px; border: 1px solid var(--border); }
+  .question-num { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .question-text { font-size: 17px; font-weight: 500; line-height: 1.6; margin-bottom: 20px; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option { padding: 14px 18px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.2s; font-size: 15px; background: var(--white); }
+  .option:hover { border-color: var(--green); background: var(--green-light); }
+  .option.selected { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 500; }
+  .option.correct { border-color: #27ae60; background: #eafaf1; color: #1e8449; font-weight: 600; }
+  .option.wrong { border-color: var(--red); background: var(--red-light); color: var(--red); font-weight: 600; }
+  .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+
+  /* RESULT */
+  .result-hero { background: linear-gradient(135deg, var(--navy), var(--green-dark)); color: white; border-radius: var(--radius); padding: 40px; text-align: center; margin-bottom: 24px; }
+  .score-circle { width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.15); border: 4px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .score-pct { font-size: 32px; font-weight: 700; color: var(--gold); }
+  .score-label { font-size: 11px; opacity: 0.8; }
+  .feedback-card { border-left: 4px solid; padding: 16px; border-radius: 0 10px 10px 0; margin-bottom: 12px; }
+  .feedback-correct { border-color: #27ae60; background: #eafaf1; }
+  .feedback-wrong { border-color: var(--red); background: var(--red-light); }
+  .feedback-explain { margin-top: 8px; font-size: 13px; color: var(--muted); padding: 10px; background: white; border-radius: 8px; }
+
+  /* PROFILE */
+  .profile-header { background: linear-gradient(135deg, var(--navy), #2d4a8a); color: white; padding: 40px 24px; }
+  .avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; border: 4px solid white; }
+  .stat-box { background: rgba(255,255,255,0.1); border-radius: 10px; padding: 16px; text-align: center; }
+  .stat-num { font-size: 24px; font-weight: 700; }
+  .stat-lab { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+  /* ADMIN */
+  .admin-sidebar { width: 220px; background: var(--navy); min-height: calc(100vh - 120px); padding: 20px 0; position: fixed; left: 0; top: 120px; }
+  .admin-content { margin-left: 220px; padding: 24px; }
+  .sidebar-item { padding: 12px 20px; color: rgba(255,255,255,0.7); cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
+  .sidebar-item:hover, .sidebar-item.active { background: rgba(255,255,255,0.1); color: white; }
+  .sidebar-item.active { border-right: 3px solid var(--gold); }
+  .admin-card { background: white; border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); }
+  .metric-card { background: white; border-radius: var(--radius); padding: 20px; border: 1px solid var(--border); }
+  .metric-icon { font-size: 28px; margin-bottom: 8px; }
+  .metric-val { font-size: 28px; font-weight: 700; }
+  .metric-change { font-size: 12px; color: var(--green); font-weight: 600; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: var(--bg); padding: 12px 16px; text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: var(--bg); }
+
+  /* FORMS */
+  .form-group { margin-bottom: 18px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  input, select, textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; font-family: var(--font); color: var(--text); transition: border-color 0.2s; outline: none; background: white; }
+  input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(26,122,74,0.08); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: white; border-radius: 16px; padding: 32px; max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .modal h2 { font-size: 22px; margin-bottom: 4px; }
+  .modal p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+  /* PAYMENT */
+  .payment-method { border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 18px; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; transition: all 0.2s; }
+  .payment-method:hover, .payment-method.selected { border-color: var(--green); background: var(--green-light); }
+  .payment-logo { width: 40px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: white; }
+  .mpesa { background: #4caf50; }
+  .tigo { background: #1976d2; }
+  .airtel { background: #e53935; }
+  .phone-input { display: flex; gap: 8px; align-items: center; }
+  .country-code { padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--bg); font-weight: 600; font-size: 14px; white-space: nowrap; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 10px; margin-bottom: 24px; }
+  .tab { flex: 1; padding: 8px 16px; border-radius: 8px; border: none; background: none; font-family: var(--font); font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+  .tab.active { background: white; color: var(--green); box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+
+  /* SEARCH */
+  .search-bar { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .search-input-wrap { flex: 1; position: relative; min-width: 200px; }
+  .search-input-wrap input { padding-left: 40px; }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; }
+  .filter-select { padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; font-family: var(--font); }
+
+  /* MATERIAL CARD */
+  .material-card { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: white; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
+  .material-card:hover { transform: translateX(4px); border-color: var(--green); }
+  .material-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+  .icon-pdf { background: #fde8e8; }
+  .icon-notes { background: #e8f5ee; }
+  .icon-scheme { background: #fef9e7; }
+  .material-info { flex: 1; }
+  .material-name { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .material-meta { font-size: 12px; color: var(--muted); }
+  .material-price { text-align: right; }
+  .price-tag { font-weight: 700; color: var(--green); font-size: 16px; }
+  .price-free { color: #27ae60; font-weight: 600; font-size: 14px; }
+  .locked { opacity: 0.6; }
+  .lock-icon { font-size: 18px; }
+
+  /* NOTIFICATION */
+  .notif-panel { position: fixed; top: 64px; right: 16px; width: 320px; background: white; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); border: 1px solid var(--border); z-index: 150; display: none; }
+  .notif-panel.open { display: block; }
+  .notif-header { padding: 16px 20px; border-bottom: 1px solid var(--border); font-weight: 600; display: flex; justify-content: space-between; }
+  .notif-item { padding: 14px 20px; border-bottom: 1px solid var(--bg); display: flex; gap: 12px; }
+  .notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 6px; }
+  .notif-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .notif-time { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* UPLOAD AREA */
+  .upload-area { border: 2px dashed var(--border); border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .upload-area:hover { border-color: var(--green); background: var(--green-light); }
+
+  /* CHART BAR */
+  .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 100px; margin-top: 12px; }
+  .bar { flex: 1; background: var(--green); border-radius: 4px 4px 0 0; transition: all 0.3s; cursor: pointer; }
+  .bar:hover { background: var(--green-dark); }
+  .bar-label { font-size: 10px; color: var(--muted); text-align: center; margin-top: 4px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: white; padding: 14px 20px; border-radius: 10px; font-size: 14px; z-index: 999; transform: translateY(100px); opacity: 0; transition: all 0.3s; box-shadow: var(--shadow); display: flex; align-items: center; gap: 10px; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { background: var(--green); }
+  .toast.warning { background: var(--gold); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .gap-8 { gap: 8px; }
+  .gap-12 { gap: 12px; }
+  .gap-16 { gap: 16px; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .mb-4 { margin-bottom: 4px; }
+  .mb-8 { margin-bottom: 8px; }
+  .mb-16 { margin-bottom: 16px; }
+  .mb-24 { margin-bottom: 24px; }
+  .text-muted { color: var(--muted); font-size: 13px; }
+  .font-bold { font-weight: 700; }
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* FEATURES STRIP */
+  .features-strip { background: var(--navy); padding: 40px 24px; }
+  .features-strip h2 { color: white; text-align: center; font-size: 28px; margin-bottom: 32px; }
+  .feature-item { text-align: center; color: white; }
+  .feature-icon { font-size: 36px; margin-bottom: 12px; }
+  .feature-title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .feature-desc { font-size: 13px; opacity: 0.7; line-height: 1.5; }
+
+  /* SUBSCRIPTION STATUS */
+  .sub-status { background: linear-gradient(135deg, var(--gold-light), #fff3cc); border: 1.5px solid var(--gold); border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .sub-icon { font-size: 28px; }
+  .sub-info h4 { font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+  .sub-info p { font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 32px; }
+    .admin-sidebar { display: none; }
+    .admin-content { margin-left: 0; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 12px; }
+    .logo-text { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>🇹🇿 ElimuHub — Elimu Bora Tanzania | Darasa la Dijitali</div>
+  <div class="topbar-notif">
+    <span style="font-size:11px;opacity:0.8;">Karibuni wanafunzi wote!</span>
+    <span class="notif-badge" onclick="toggleNotif()">🔔 3 Taarifa Mpya</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">📚</div>
+    <div class="logo-text">Elimu<span>Hub</span></div>
+  </div>
+  <div class="nav-links" id="mainNav">
+    <button class="nav-link active" onclick="showPage('home')">Nyumbani</button>
+    <button class="nav-link" onclick="showPage('subjects')">Masomo</button>
+    <button class="nav-link" onclick="showPage('materials')">Vifaa</button>
+    <button class="nav-link" onclick="showPage('pricing')">Bei &amp; Mpango</button>
+  </div>
+  <div class="nav-right" id="navRight">
+    <button class="btn btn-outline" onclick="openModal('loginModal')">Ingia</button>
+    <button class="btn btn-primary" onclick="openModal('registerModal')">Jisajili Bure</button>
+  </div>
+</nav>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <span>Taarifa</span>
+    <span style="font-size:12px;color:var(--muted);cursor:pointer;" onclick="toggleNotif()">Funga</span>
+  </div>
+  <div class="notif-item">
+    <div class="notif-dot"></div>
+    <div>
+      <div class="notif-text">📄 Karatasi mpya za NECTA 2024 zimepakiwa! Pakua sasa.</div>
+      <div class="notif-time">Dakika 5 zilizopita</div>
+    </div>
+  </div>
+  <div class="notif-item">
+    <div class="notif-dot" style="background:var(--gold);"></div>
+    <div>
+      <div class="notif-text">⚠️ Usajili wako wa Wiki utaisha kesho. Fanya malipo ili uendelee.</div>
+      <div class="notif-time">Saa 2 zilizopita</div>
+    </div>
+  </div>
+  <div class="notif-item" style="border:none;">
+    <div class="notif-dot" style="background:#9b59b6;"></div>
+    <div>
+      <div class="notif-text">🎉 Hongera! Umepata alama 85% kwenye mtihani wa Hisabati.</div>
+      <div class="notif-time">Jana</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🇹🇿 JUKWAA LA ELIMU TANZANIA #1</div>
+    <h1>Jifunze Kwa Nguvu<br><span>Fanikiwa Maishani</span></h1>
+    <p>Mazoezi ya mitihani, karatasi za zamani, maelezo ya kina — yote ukiwa nyumbani kwako. PSLE, CSEE, ACSEE na zaidi!</p>
+    <div class="hero-btns">
+      <button class="btn btn-gold" style="font-size:16px;padding:14px 28px;" onclick="openModal('registerModal')">🚀 Anza Bure Leo</button>
+      <button class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.5);font-size:16px;padding:14px 28px;" onclick="startDemo()">▶ Jaribu Mtihani</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">15,000+</div><div class="hero-stat-label">Wanafunzi Waliojisajili</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-label">Karatasi za Zamani</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">50,000+</div><div class="hero-stat-label">Maswali</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">98%</div><div class="hero-stat-label">Wanafunzi Wafurahishwa</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features-strip">
+    <h2>Kwa Nini ElimuHub?</h2>
+    <div class="grid-4" style="max-width:1000px;margin:0 auto;">
+      <div class="feature-item">
+        <div class="feature-icon">⏱️</div>
+        <div class="feature-title">Mtihani wa Wakati</div>
+        <div class="feature-desc">Timer halisi kama mtihani wa kweli. Jifunze kujisimamia.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Alama Papo Hapo</div>
+        <div class="feature-desc">Matokeo ya haraka na maelezo ya kina ya jibu sahihi.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📱</div>
+        <div class="feature-title">Malipo Ya M-Pesa</div>
+        <div class="feature-desc">Lipa kwa M-Pesa, Tigo Pesa, au Airtel Money. Rahisi!</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📥</div>
+        <div class="feature-title">Pakua Vifaa</div>
+        <div class="feature-desc">PDF za karatasi, maelezo, na marking schemes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBJECTS PREVIEW -->
+  <div class="section">
+    <div class="flex justify-between items-center mb-24">
+      <div>
+        <h2 class="section-title">Masomo Yanayopatikana</h2>
+        <p class="section-sub">Chagua somo lako na uanze kujifunza leo</p>
+      </div>
+      <button class="btn btn-outline" onclick="showPage('subjects')">Ona Yote →</button>
+    </div>
+    <div class="grid-3">
+      <div class="card subject-card" onclick="showPage('subjects')">
+        <div class="subject-icon">🔢</div>
+        <div class="subject-name">Hisabati</div>
+        <div class="subject-meta">340 maswali • 45 karatasi</div>
+        <span class="subject-badge badge-primary">Darasa la 1-7, Form 1-6</span>
+      </div>
+      <div class="card subject-card" onclick="showPage('subjects')">
+        <div class="subject-icon">🔬</div>
+        <div class="subject-name">Sayansi</div>
+        <div class="subject-meta">280 maswali • 38 karatasi</div>
+        <span class="subject-badge badge-secondary">Darasa la 4-7, Form 1-4</span>
+      </div>
+      <div class="card subject-card" onclick="showPage('subjects')">
+        <div class="subject-icon">📖</div>
+        <div class="subject-name">Kiswahili</div>
+        <div class="subject-meta">420 maswali • 52 karatasi</div>
+        <span class="subject-badge badge-primary">Darasa la 1-7, Form 1-6</span>
+      </div>
+      <div class="card subject-card" onclick="showPage('subjects')">
+        <div class="subject-icon">🇬🇧</div>
+        <div class="subject-name">Kiingereza</div>
+        <div class="subject-meta">310 maswali • 40 karatasi</div>
+        <span class="subject-badge badge-gold">PSLE, CSEE, ACSEE</span>
+      </div>
+      <div class="card subject-card" onclick="showPage('subjects')">
+        <div class="subject-icon">🌍</div>
+        <div class="subject-name">Historia &amp; Jiografia</div>
+        <div class="subject-meta">195 maswali • 28 karatasi</div>
+        <span class="subject-badge badge-secondary">Form 1-4</span>
+      </div>
+      <div class="card subject-card" onclick="showPage('subjects')">
+        <div class="subject-icon">⚛️</div>
+        <div class="subject-name">Fizikia</div>
+        <div class="subject-meta">220 maswali • 30 karatasi</div>
+        <span class="subject-badge badge-gold">Form 5-6 (ACSEE)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING PREVIEW -->
+  <div style="background:var(--navy-light);padding:60px 24px;">
+    <div style="max-width:900px;margin:0 auto;text-align:center;">
+      <h2 class="section-title">Bei Rahisi Sana 💰</h2>
+      <p class="section-sub">Lipa kidogo, pata mengi. Mipango kwa kila mtu.</p>
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="plan-card" onclick="showPage('pricing')">
+          <div class="plan-name">Siku 1</div>
+          <div class="plan-price">Tsh 500<span>/siku</span></div>
+          <ul class="plan-features">
+            <li>Maswali bila kikomo</li>
+            <li>Maelezo kamili</li>
+            <li>Pakua 3 vifaa</li>
+          </ul>
+          <button class="btn btn-outline" style="width:100%;">Chagua</button>
+        </div>
+        <div class="plan-card featured" onclick="showPage('pricing')">
+          <div class="plan-badge">🔥 Inayopendwa</div>
+          <div class="plan-name">Wiki 1</div>
+          <div class="plan-price">Tsh 2,000<span>/wiki</span></div>
+          <ul class="plan-features">
+            <li>Kila kitu katika Siku</li>
+            <li>Pakua bila kikomo</li>
+            <li>Progress tracking</li>
+            <li>Kipaumbele cha msaada</li>
+          </ul>
+          <button class="btn btn-gold" style="width:100%;">Chagua</button>
+        </div>
+        <div class="plan-card" onclick="showPage('pricing')">
+          <div class="plan-name">Mwezi 1</div>
+          <div class="plan-price">Tsh 5,000<span>/mwezi</span></div>
+          <ul class="plan-features">
+            <li>Kila kitu kamili</li>
+            <li>Mkoba wa Mtihani</li>
+            <li>Tathmini ya AI</li>
+            <li>Vyeti vya Mafanikio</li>
+          </ul>
+          <button class="btn btn-primary" style="width:100%;">Chagua</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SUBJECTS PAGE ===================== -->
+<div class="page" id="page-subjects">
+  <div class="section">
+    <h2 class="section-title">🎓 Masomo Yote</h2>
+    <p class="section-sub">Chagua ngazi na somo lako</p>
+
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Tafuta somo, mada, au mwaka..." id="subjectSearch" oninput="filterSubjects()">
+      </div>
+      <select class="filter-select" id="levelFilter" onchange="filterSubjects()">
+        <option value="">Ngazi Zote</option>
+        <option value="primary">Msingi (Darasa 1-7)</option>
+        <option value="secondary">Sekondari (Form 1-4)</option>
+        <option value="acsee">A-Level (Form 5-6)</option>
+      </select>
+      <select class="filter-select" id="yearFilter">
+        <option value="">Mwaka Wote</option>
+        <option>2024</option><option>2023</option><option>2022</option>
+        <option>2021</option><option>2020</option><option>2019</option>
+      </select>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="setTab(this,'Msingi')">📚 Msingi</button>
+      <button class="tab" onclick="setTab(this,'Sekondari')">🎒 Sekondari</button>
+      <button class="tab" onclick="setTab(this,'ALevel')">🏫 A-Level</button>
+    </div>
+
+    <div class="grid-3" id="subjectsGrid">
+      <div class="card subject-card" onclick="openExam('Hisabati - PSLE')">
+        <div class="subject-icon">🔢</div>
+        <div class="subject-name">Hisabati</div>
+        <div class="subject-meta">340 maswali • 45 karatasi za zamani</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <span class="subject-badge badge-primary">PSLE</span>
+          <span class="subject-badge badge-secondary">CSEE</span>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;">Fanya Mtihani →</button>
+      </div>
+      <div class="card subject-card" onclick="openExam('Kiswahili - PSLE')">
+        <div class="subject-icon">📖</div>
+        <div class="subject-name">Kiswahili</div>
+        <div class="subject-meta">420 maswali • 52 karatasi za zamani</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <span class="subject-badge badge-primary">PSLE</span>
+          <span class="subject-badge badge-secondary">CSEE</span>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;">Fanya Mtihani →</button>
+      </div>
+      <div class="card subject-card" onclick="openExam('Sayansi ya Msingi')">
+        <div class="subject-icon">🔬</div>
+        <div class="subject-name">Sayansi ya Msingi</div>
+        <div class="subject-meta">280 maswali • 38 karatasi za zamani</div>
+        <span class="subject-badge badge-primary">PSLE</span>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;">Fanya Mtihani →</button>
+      </div>
+      <div class="card subject-card" onclick="openExam('Kiingereza - CSEE')">
+        <div class="subject-icon">🇬🇧</div>
+        <div class="subject-name">Kiingereza</div>
+        <div class="subject-meta">310 maswali • 40 karatasi za zamani</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <span class="subject-badge badge-secondary">CSEE Form 1-4</span>
+          <span class="subject-badge badge-gold">ACSEE</span>
+        </div>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;">Fanya Mtihani →</button>
+      </div>
+      <div class="card subject-card" onclick="openExam('Historia - CSEE')">
+        <div class="subject-icon">🌍</div>
+        <div class="subject-name">Historia</div>
+        <div class="subject-meta">195 maswali • 28 karatasi za zamani</div>
+        <span class="subject-badge badge-secondary">CSEE</span>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;">Fanya Mtihani →</button>
+      </div>
+      <div class="card subject-card" onclick="openExam('Biologia - CSEE')">
+        <div class="subject-icon">🧬</div>
+        <div class="subject-name">Biologia</div>
+        <div class="subject-meta">265 maswali • 35 karatasi za zamani</div>
+        <span class="subject-badge badge-secondary">CSEE</span>
+        <button class="btn btn-primary btn-sm" style="margin-top:14px;width:100%;">Fanya Mtihani →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MATERIALS PAGE ===================== -->
+<div class="page" id="page-materials">
+  <div class="section">
+    <h2 class="section-title">📥 Vifaa vya Kujifunzia</h2>
+    <p class="section-sub">Pakua karatasi za zamani, maelezo, na marking schemes</p>
+
+    <div class="sub-status">
+      <div class="sub-icon">🔓</div>
+      <div class="sub-info">
+        <h4>Unatumia Toleo la Bure</h4>
+        <p>Preview tu. Lipa Tsh 500/siku kupakua vifaa vyote!</p>
+      </div>
+      <button class="btn btn-gold" onclick="showPage('pricing')">Pata Premium →</button>
+    </div>
+
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Tafuta vifaa..." />
+      </div>
+      <select class="filter-select">
+        <option>Aina Zote</option>
+        <option>Past Papers (PDF)</option>
+        <option>Maelezo / Notes</option>
+        <option>Marking Schemes</option>
+      </select>
+      <select class="filter-select">
+        <option>Masomo Yote</option>
+        <option>Hisabati</option>
+        <option>Kiswahili</option>
+        <option>Sayansi</option>
+        <option>Kiingereza</option>
+      </select>
+    </div>
+
+    <!-- FREE MATERIALS -->
+    <h3 style="margin-bottom:16px;color:var(--green);">✅ Vifaa vya Bure</h3>
+    <div class="material-card" onclick="downloadMaterial('Hisabati PSLE 2024 - Maswali ya Mfano','bure')">
+      <div class="material-icon icon-notes">📝</div>
+      <div class="material-info">
+        <div class="material-name">Hisabati PSLE 2024 — Maswali ya Mfano</div>
+        <div class="material-meta">PDF • 2.4 MB • Darasa la 7</div>
+      </div>
+      <div class="material-price"><span class="price-free">BURE ✓</span></div>
+    </div>
+    <div class="material-card" onclick="downloadMaterial('Kiswahili Vidokezo vya Sarufi','bure')">
+      <div class="material-icon icon-notes">📝</div>
+      <div class="material-info">
+        <div class="material-name">Kiswahili — Vidokezo vya Sarufi (Form 1-2)</div>
+        <div class="material-meta">PDF • 1.8 MB • Form 1-2</div>
+      </div>
+      <div class="material-price"><span class="price-free">BURE ✓</span></div>
+    </div>
+
+    <!-- PREMIUM MATERIALS -->
+    <h3 style="margin:24px 0 16px;color:var(--gold);">⭐ Vifaa vya Premium</h3>
+    <div class="material-card locked" onclick="requirePayment()">
+      <div class="material-icon icon-pdf">📄</div>
+      <div class="material-info">
+        <div class="material-name">🔒 NECTA PSLE 2024 — Hisabati (Karatasi Kamili)</div>
+        <div class="material-meta">PDF • 4.2 MB • Darasa la 7 • Marking Scheme ✓</div>
+      </div>
+      <div class="material-price"><span class="price-tag">Tsh 500</span><div class="lock-icon">🔒</div></div>
+    </div>
+    <div class="material-card locked" onclick="requirePayment()">
+      <div class="material-icon icon-pdf">📄</div>
+      <div class="material-info">
+        <div class="material-name">🔒 NECTA CSEE 2023 — Biologia (Karatasi 1 &amp; 2)</div>
+        <div class="material-meta">PDF • 6.1 MB • Form 4 • Marking Scheme ✓</div>
+      </div>
+      <div class="material-price"><span class="price-tag">Tsh 500</span><div class="lock-icon">🔒</div></div>
+    </div>
+    <div class="material-card locked" onclick="requirePayment()">
+      <div class="material-icon icon-scheme">📋</div>
+      <div class="material-info">
+        <div class="material-name">🔒 NECTA ACSEE 2023 — Fizikia Marking Scheme</div>
+        <div class="material-meta">PDF • 3.8 MB • Form 6 • Jibu la Kina</div>
+      </div>
+      <div class="material-price"><span class="price-tag">Tsh 500</span><div class="lock-icon">🔒</div></div>
+    </div>
+    <div class="material-card locked" onclick="requirePayment()">
+      <div class="material-icon icon-notes">📝</div>
+      <div class="material-info">
+        <div class="material-name">🔒 Hisabati Notes Kamili — Form 1 hadi Form 4</div>
+        <div class="material-meta">PDF • 12.5 MB • Maelezo + Mifano + Mazoezi</div>
+      </div>
+      <div class="material-price"><span class="price-tag">Tsh 1,000</span><div class="lock-icon">🔒</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PRICING PAGE ===================== -->
+<div class="page" id="page-pricing">
+  <div class="section">
+    <div style="text-align:center;margin-bottom:40px;">
+      <h2 class="section-title">💰 Mipango ya Bei</h2>
+      <p class="section-sub">Lipa kwa njia rahisi — M-Pesa, Tigo Pesa, au Airtel Money</p>
+    </div>
+    <div class="grid-3" style="max-width:900px;margin:0 auto 40px;">
+      <div class="plan-card" id="plan-daily">
+        <div class="plan-name">📅 Siku Moja</div>
+        <div class="plan-price">Tsh 500<span>/siku</span></div>
+        <ul class="plan-features">
+          <li>Maswali bila kikomo (siku 1)</li>
+          <li>Maelezo kamili ya jibu</li>
+          <li>Pakua vifaa 3</li>
+          <li>Matokeo ya papo hapo</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%;" onclick="openPayment('Siku Moja','500')">Lipa Tsh 500</button>
+      </div>
+      <div class="plan-card featured" id="plan-weekly">
+        <div class="plan-badge">🔥 Inayopendwa</div>
+        <div class="plan-name">📆 Wiki Moja</div>
+        <div class="plan-price">Tsh 2,000<span>/wiki</span></div>
+        <ul class="plan-features">
+          <li>Maswali bila kikomo (wiki 1)</li>
+          <li>Pakua vifaa bila kikomo</li>
+          <li>Progress tracking kamili</li>
+          <li>Ulinganisho wa matokeo</li>
+          <li>Kipaumbele cha msaada</li>
+        </ul>
+        <button class="btn btn-gold" style="width:100%;" onclick="openPayment('Wiki Moja','2,000')">Lipa Tsh 2,000</button>
+      </div>
+      <div class="plan-card" id="plan-monthly">
+        <div class="plan-name">🗓️ Mwezi Mzima</div>
+        <div class="plan-price">Tsh 5,000<span>/mwezi</span></div>
+        <ul class="plan-features">
+          <li>Kila kitu kamili</li>
+          <li>Mkoba wa Mtihani (AI)</li>
+          <li>Tathmini ya kina</li>
+          <li>Vyeti vya Mafanikio</li>
+          <li>Msaada wa 24/7</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%;" onclick="openPayment('Mwezi Mzima','5,000')">Lipa Tsh 5,000</button>
+      </div>
+    </div>
+    <!-- PAYMENT METHODS INFO -->
+    <div class="card" style="max-width:700px;margin:0 auto;">
+      <h3 style="margin-bottom:16px;">💳 Njia za Malipo Zinazokubaliwa</h3>
+      <div class="grid-3">
+        <div style="text-align:center;padding:16px;background:var(--green-light);border-radius:10px;">
+          <div style="font-size:28px;margin-bottom:8px;">📱</div>
+          <div style="font-weight:700;color:var(--green);">M-Pesa</div>
+          <div style="font-size:12px;color:var(--muted);">Vodacom Tanzania</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:#e3f0ff;border-radius:10px;">
+          <div style="font-size:28px;margin-bottom:8px;">📱</div>
+          <div style="font-weight:700;color:#1976d2;">Tigo Pesa</div>
+          <div style="font-size:12px;color:var(--muted);">Tigo Tanzania</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:#fdecea;border-radius:10px;">
+          <div style="font-size:28px;margin-bottom:8px;">📱</div>
+          <div style="font-weight:700;color:#e53935;">Airtel Money</div>
+          <div style="font-size:12px;color:var(--muted);">Airtel Tanzania</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:12px;background:var(--gold-light);border-radius:8px;font-size:13px;color:var(--gold);font-weight:500;">
+        💡 Baada ya kulipa, unaweza kupata ufikiaji wa haraka ndani ya dakika 1-5. Subiri ujumbe wa SMS wa uthibitisho.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EXAM PAGE ===================== -->
+<div class="page" id="page-exam">
+  <div class="exam-container">
+    <div class="exam-header">
+      <div>
+        <div style="font-size:13px;opacity:0.7;margin-bottom:4px;" id="examSubject">Hisabati — PSLE</div>
+        <div style="font-weight:600;" id="examProgress">Swali 1 / 10</div>
+        <div class="progress-bar" style="width:200px;"><div class="progress-fill" id="examProgressBar" style="width:10%;"></div></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="timer" id="examTimer">25:00</div>
+        <div style="font-size:11px;opacity:0.7;">Muda Uliobaki</div>
+      </div>
+    </div>
+
+    <div id="questionArea"></div>
+
+    <div style="display:flex;justify-content:space-between;margin-top:20px;" id="examNav">
+      <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" style="display:none;">← Nyuma</button>
+      <div></div>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Swali Lijalo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RESULTS PAGE ===================== -->
+<div class="page" id="page-results">
+  <div class="exam-container">
+    <div class="result-hero">
+      <div class="score-circle">
+        <div class="score-pct" id="resultPct">80%</div>
+        <div class="score-label">ALAMA</div>
+      </div>
+      <h2 id="resultTitle" style="margin-bottom:8px;">Hongera! Umefanya Vizuri! 🎉</h2>
+      <p id="resultSub" style="opacity:0.8;font-size:14px;">Umepata 8/10 kwenye Hisabati — PSLE</p>
+      <div style="display:flex;gap:20px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+        <div class="stat-box"><div class="stat-num" id="resCorrect">8</div><div class="stat-lab">Sahihi ✓</div></div>
+        <div class="stat-box"><div class="stat-num" id="resWrong">2</div><div class="stat-lab">Kosa ✗</div></div>
+        <div class="stat-box"><div class="stat-num" id="resTime">18:23</div><div class="stat-lab">Muda Uliotumika</div></div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:16px;">📝 Maelezo ya Kina — Ulikosea Wapi?</h3>
+    <div id="feedbackArea"></div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+      <button class="btn btn-primary" onclick="startDemo()">🔄 Jaribu Tena</button>
+      <button class="btn btn-outline" onclick="showPage('subjects')">📚 Masomo Mengine</button>
+      <button class="btn btn-gold" onclick="showPage('profile')">👤 Angalia Profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PROFILE PAGE ===================== -->
+<div class="page" id="page-profile">
+  <div class="profile-header">
+    <div style="max-width:1000px;margin:0 auto;">
+      <div class="flex gap-16 items-center mb-24">
+        <div class="avatar">A</div>
+        <div>
+          <h2 style="font-size:24px;font-weight:700;margin-bottom:4px;">Amina Hassan</h2>
+          <div style="opacity:0.8;font-size:14px;">amina.hassan@example.com</div>
+          <div style="margin-top:8px;"><span style="background:rgba(200,150,12,0.3);border:1px solid var(--gold);color:var(--gold);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;">⭐ Premium — Wiki Moja</span></div>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="stat-box"><div class="stat-num">23</div><div class="stat-lab">Mitihani Iliyofanywa</div></div>
+        <div class="stat-box"><div class="stat-num">76%</div><div class="stat-lab">Wastani wa Alama</div></div>
+        <div class="stat-box"><div class="stat-num">12</div><div class="stat-lab">Vifaa Vilivyopakuliwa</div></div>
+        <div class="stat-box"><div class="stat-num">🥇 3</div><div class="stat-lab">Mikanda ya Ushindi</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="grid-2">
+      <!-- RECENT EXAMS -->
+      <div class="card">
+        <h3 style="margin-bottom:16px;">📊 Mitihani ya Hivi Karibuni</h3>
+        <table>
+          <thead><tr><th>Somo</th><th>Alama</th><th>Tarehe</th></tr></thead>
+          <tbody>
+            <tr><td>Hisabati — PSLE</td><td><span style="color:var(--green);font-weight:700;">85%</span></td><td>Leo</td></tr>
+            <tr><td>Kiswahili — CSEE</td><td><span style="color:var(--green);font-weight:700;">72%</span></td><td>Jana</td></tr>
+            <tr><td>Sayansi — PSLE</td><td><span style="color:var(--gold);font-weight:700;">65%</span></td><td>Juzi</td></tr>
+            <tr><td>Kiingereza — CSEE</td><td><span style="color:var(--red);font-weight:700;">48%</span></td><td>Tarehe 18</td></tr>
+            <tr><td>Biologia — CSEE</td><td><span style="color:var(--green);font-weight:700;">91%</span></td><td>Tarehe 17</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- PROGRESS CHART -->
+      <div class="card">
+        <h3 style="margin-bottom:4px;">📈 Maendeleo ya Wiki Hii</h3>
+        <p class="text-muted mb-16">Alama kwa siku</p>
+        <div class="bar-chart">
+          <div class="bar-wrap"><div class="bar" style="height:60%;background:var(--green);"></div><div class="bar-label">Ju</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:75%;"></div><div class="bar-label">Al</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:45%;background:var(--gold);"></div><div class="bar-label">Ij</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:85%;"></div><div class="bar-label">Ar</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:70%;"></div><div class="bar-label">Kh</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:90%;background:#2ecc71;"></div><div class="bar-label">Ij</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:80%;"></div><div class="bar-label">Sa</div></div>
+        </div>
+        <div style="margin-top:16px;padding:12px;background:var(--green-light);border-radius:8px;font-size:13px;color:var(--green);font-weight:500;">
+          📈 Maendeleo mazuri! Wastani wako umepanda 12% wiki hii.
+        </div>
+      </div>
+    </div>
+
+    <!-- SAVED PAPERS -->
+    <div class="card" style="margin-top:20px;">
+      <h3 style="margin-bottom:16px;">💾 Vifaa Vilivyohifadhiwa</h3>
+      <div class="material-card" style="border:none;padding:12px 0;border-bottom:1px solid var(--bg);">
+        <div class="material-icon icon-pdf">📄</div>
+        <div class="material-info"><div class="material-name">NECTA PSLE 2024 — Hisabati</div><div class="material-meta">Imehifadhiwa • Apr 18, 2025</div></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Inapakuliwa...','success')">⬇ Pakua</button>
+      </div>
+      <div class="material-card" style="border:none;padding:12px 0;">
+        <div class="material-icon icon-notes">📝</div>
+        <div class="material-info"><div class="material-name">Kiswahili Notes — Form 1-4</div><div class="material-meta">Imehifadhiwa • Apr 15, 2025</div></div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Inapakuliwa...','success')">⬇ Pakua</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADMIN PAGE ===================== -->
+<div class="page" id="page-admin">
+  <div class="admin-sidebar">
+    <div style="padding:16px 20px;color:rgba(255,255,255,0.5);font-size:11px;font-weight:700;letter-spacing:1px;">ADMIN PANEL</div>
+    <div class="sidebar-item active" onclick="showAdminSection('dashboard',this)">📊 Dashboard</div>
+    <div class="sidebar-item" onclick="showAdminSection('upload',this)">⬆️ Pakia Vifaa</div>
+    <div class="sidebar-item" onclick="showAdminSection('users',this)">👥 Wanafunzi</div>
+    <div class="sidebar-item" onclick="showAdminSection('sales',this)">💰 Mauzo</div>
+    <div class="sidebar-item" onclick="showAdminSection('questions',this)">❓ Maswali</div>
+    <div style="margin-top:auto;padding:16px 20px;border-top:1px solid rgba(255,255,255,0.1);">
+      <div style="color:rgba(255,255,255,0.5);font-size:12px;">Admin: Mkurugenzi</div>
+      <button class="btn btn-outline btn-sm" style="color:white;border-color:rgba(255,255,255,0.3);margin-top:8px;" onclick="logoutAdmin()">Toka</button>
+    </div>
+  </div>
+
+  <div class="admin-content">
+    <!-- DASHBOARD -->
+    <div id="admin-dashboard">
+      <h2 style="margin-bottom:4px;">📊 Dashibodi ya Msimamizi</h2>
+      <p class="text-muted mb-24">Muhtasari wa shughuli za leo</p>
+
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="metric-card">
+          <div class="metric-icon">💰</div>
+          <div class="metric-val">Tsh 48,500</div>
+          <div style="font-size:13px;color:var(--muted);">Mapato ya Leo</div>
+          <div class="metric-change">↑ +23% dhidi ya jana</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">👥</div>
+          <div class="metric-val">15,284</div>
+          <div style="font-size:13px;color:var(--muted);">Wanafunzi Wote</div>
+          <div class="metric-change">↑ +142 wiki hii</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">📥</div>
+          <div class="metric-val">3,847</div>
+          <div style="font-size:13px;color:var(--muted);">Vifaa Vilivyopakuliwa</div>
+          <div class="metric-change">↑ +8% wiki hii</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">📝</div>
+          <div class="metric-val">892</div>
+          <div style="font-size:13px;color:var(--muted);">Mitihani Iliyofanywa Leo</div>
+          <div class="metric-change">↑ Leo asubuhi</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="admin-card">
+          <h3 style="margin-bottom:16px;">💳 Miamala ya Hivi Karibuni</h3>
+          <table>
+            <thead><tr><th>Mwanafunzi</th><th>Mpango</th><th>Njia</th><th>Kiasi</th></tr></thead>
+            <tbody>
+              <tr><td>Amina H.</td><td>Wiki</td><td>M-Pesa</td><td style="color:var(--green);font-weight:700;">2,000</td></tr>
+              <tr><td>Juma K.</td><td>Mwezi</td><td>Tigo Pesa</td><td style="color:var(--green);font-weight:700;">5,000</td></tr>
+              <tr><td>Fatuma M.</td><td>Siku</td><td>M-Pesa</td><td style="color:var(--green);font-weight:700;">500</td></tr>
+              <tr><td>Hassan A.</td><td>Wiki</td><td>Airtel</td><td style="color:var(--green);font-weight:700;">2,000</td></tr>
+              <tr><td>Zainab R.</td><td>Mwezi</td><td>M-Pesa</td><td style="color:var(--green);font-weight:700;">5,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="admin-card">
+          <h3 style="margin-bottom:4px;">📥 Vifaa Vinavyopakuliwa Zaidi</h3>
+          <p class="text-muted mb-16">Wiki hii</p>
+          <div style="margin-bottom:12px;" id="topMaterials">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bg);">
+              <div><div style="font-weight:500;font-size:14px;">NECTA PSLE 2024 — Hisabati</div><div class="text-muted">Past Paper</div></div>
+              <div style="font-weight:700;color:var(--green);">1,240 ↓</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bg);">
+              <div><div style="font-weight:500;font-size:14px;">CSEE 2023 — Kiswahili</div><div class="text-muted">Past Paper</div></div>
+              <div style="font-weight:700;color:var(--green);">987 ↓</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;">
+              <div><div style="font-weight:500;font-size:14px;">Hisabati Notes Form 1-4</div><div class="text-muted">Notes</div></div>
+              <div style="font-weight:700;color:var(--green);">756 ↓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPLOAD SECTION -->
+    <div id="admin-upload" style="display:none;">
+      <h2 style="margin-bottom:24px;">⬆️ Pakia Vifaa Vipya</h2>
+      <div class="grid-2">
+        <div class="admin-card">
+          <h3 style="margin-bottom:20px;">📄 Pakia PDF / Past Paper</h3>
+          <div class="form-group">
+            <label>Jina la Kifaa</label>
+            <input type="text" placeholder="Mfano: NECTA PSLE 2024 — Hisabati">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Somo</label>
+              <select><option>Hisabati</option><option>Kiswahili</option><option>Sayansi</option><option>Kiingereza</option><option>Biologia</option></select>
+            </div>
+            <div class="form-group">
+              <label>Ngazi</label>
+              <select><option>PSLE (Darasa 7)</option><option>CSEE (Form 4)</option><option>ACSEE (Form 6)</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Mwaka</label>
+              <input type="number" placeholder="2024" value="2024">
+            </div>
+            <div class="form-group">
+              <label>Bei (Tsh)</label>
+              <input type="number" placeholder="500">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Aina ya Kifaa</label>
+            <select><option>Past Paper</option><option>Notes / Maelezo</option><option>Marking Scheme</option><option>Mfano wa Maswali</option></select>
+          </div>
+          <div class="upload-area" onclick="showToast('Chagua faili la PDF...','')">
+            <div style="font-size:36px;margin-bottom:10px;">📄</div>
+            <div style="font-weight:600;">Bonyeza hapa kupakia PDF</div>
+            <div class="text-muted" style="margin-top:4px;">PNG, PDF, DOCX — hadi 50MB</div>
+          </div>
+          <div class="form-group" style="margin-top:16px;">
+            <label>Maudhui ya Bure vs Premium</label>
+            <select><option>Premium (Lipia Kupakua)</option><option>Bure (Kwa Wote)</option></select>
+          </div>
+          <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="showToast('Kifaa kimepakiwa kikamilifu! ✓','success')">⬆️ Pakia Kifaa</button>
+        </div>
+        <div class="admin-card">
+          <h3 style="margin-bottom:20px;">❓ Ongeza Maswali</h3>
+          <div class="form-group">
+            <label>Swali</label>
+            <textarea rows="3" placeholder="Andika swali hapa..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Jibu A</label><input type="text" placeholder="Chaguo A">
+          </div>
+          <div class="form-group">
+            <label>Jibu B</label><input type="text" placeholder="Chaguo B">
+          </div>
+          <div class="form-group">
+            <label>Jibu C</label><input type="text" placeholder="Chaguo C">
+          </div>
+          <div class="form-group">
+            <label>Jibu D</label><input type="text" placeholder="Chaguo D">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Jibu Sahihi</label>
+              <select><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            </div>
+            <div class="form-group">
+              <label>Somo</label>
+              <select><option>Hisabati</option><option>Kiswahili</option><option>Sayansi</option></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Maelezo ya Jibu Sahihi</label>
+            <textarea rows="2" placeholder="Eleza kwa nini jibu hili ni sahihi..."></textarea>
+          </div>
+          <button class="btn btn-green" style="width:100%;background:var(--green);color:white;border:none;padding:11px;border-radius:8px;font-family:var(--font);font-weight:600;cursor:pointer;" onclick="showToast('Swali limeongezwa! ✓','success')">➕ Ongeza Swali</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- USERS SECTION -->
+    <div id="admin-users" style="display:none;">
+      <h2 style="margin-bottom:4px;">👥 Usimamizi wa Wanafunzi</h2>
+      <p class="text-muted mb-24">Simamia akaunti za wanafunzi</p>
+      <div class="admin-card">
+        <div class="search-bar" style="margin-bottom:16px;">
+          <div class="search-input-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Tafuta mwanafunzi..."></div>
+          <select class="filter-select"><option>Hali Zote</option><option>Premium</option><option>Bure</option><option>Waliozuiwa</option></select>
+        </div>
+        <table>
+          <thead><tr><th>Jina</th><th>Email</th><th>Mpango</th><th>Hali</th><th>Vitendo</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Amina Hassan</b></td>
+              <td>amina@ex.com</td>
+              <td><span class="subject-badge badge-gold">Wiki</span></td>
+              <td><span style="color:var(--green);font-weight:600;">● Hai</span></td>
+              <td><button class="btn btn-danger btn-sm" onclick="showToast('Mwanafunzi amezuiwa','warning')">Zuia</button></td>
+            </tr>
+            <tr>
+              <td><b>Juma Kamau</b></td>
+              <td>juma@ex.com</td>
+              <td><span class="subject-badge badge-primary">Mwezi</span></td>
+              <td><span style="color:var(--green);font-weight:600;">● Hai</span></td>
+              <td><button class="btn btn-danger btn-sm" onclick="showToast('Mwanafunzi amezuiwa','warning')">Zuia</button></td>
+            </tr>
+            <tr>
+              <td><b>Fatuma Mwanga</b></td>
+              <td>fatuma@ex.com</td>
+              <td><span class="subject-badge badge-secondary">Bure</span></td>
+              <td><span style="color:var(--muted);font-weight:600;">● Bure</span></td>
+              <td><button class="btn btn-primary btn-sm" onclick="showToast('Mwanafunzi amefunguliwa','success')">Fungua</button></td>
+            </tr>
+            <tr>
+              <td><b>Hassan Ali</b></td>
+              <td>hassan@ex.com</td>
+              <td><span class="subject-badge badge-gold">Wiki</span></td>
+              <td><span style="color:var(--red);font-weight:600;">● Amezuiwa</span></td>
+              <td><button class="btn btn-primary btn-sm" onclick="showToast('Mwanafunzi amefunguliwa','success')">Fungua</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SALES SECTION -->
+    <div id="admin-sales" style="display:none;">
+      <h2 style="margin-bottom:4px;">💰 Ripoti ya Mauzo</h2>
+      <p class="text-muted mb-24">Mapato na mauzo ya vifaa</p>
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="metric-card"><div class="metric-icon">💰</div><div class="metric-val">Tsh 284,500</div><div style="font-size:13px;color:var(--muted);">Wiki Hii</div><div class="metric-change">↑ +31%</div></div>
+        <div class="metric-card"><div class="metric-icon">📅</div><div class="metric-val">Tsh 48,500</div><div style="font-size:13px;color:var(--muted);">Leo</div><div class="metric-change">↑ +23%</div></div>
+        <div class="metric-card"><div class="metric-icon">💳</div><div class="metric-val">142</div><div style="font-size:13px;color:var(--muted);">Miamala Leo</div><div class="metric-change">M-Pesa 68%</div></div>
+        <div class="metric-card"><div class="metric-icon">🏆</div><div class="metric-val">Tsh 5,000</div><div style="font-size:13px;color:var(--muted);">Mpango Unaopendwa</div><div class="metric-change">Mwezi (45%)</div></div>
+      </div>
+      <div class="admin-card">
+        <h3 style="margin-bottom:16px;">📊 Mapato kwa Siku (Wiki Hii)</h3>
+        <div class="bar-chart" style="height:120px;">
+          <div class="bar-wrap"><div class="bar" style="height:55%;"></div><div class="bar-label">Ju</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:70%;"></div><div class="bar-label">Al</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:45%;background:var(--gold);"></div><div class="bar-label">Ij</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:85%;"></div><div class="bar-label">Ar</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:60%;"></div><div class="bar-label">Kh</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:95%;background:#2ecc71;"></div><div class="bar-label">Ij</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:80%;"></div><div class="bar-label">Sa</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUESTIONS SECTION -->
+    <div id="admin-questions" style="display:none;">
+      <h2 style="margin-bottom:24px;">❓ Hifadhi ya Maswali</h2>
+      <div class="admin-card">
+        <div class="search-bar" style="margin-bottom:16px;">
+          <div class="search-input-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Tafuta swali..."></div>
+          <select class="filter-select"><option>Masomo Yote</option><option>Hisabati</option><option>Kiswahili</option></select>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Swali</th><th>Somo</th><th>Jibu</th><th>Vitendo</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Hesabu ya 15 × 24 = ?</td><td>Hisabati</td><td style="color:var(--green);">B (360)</td><td><button class="btn btn-outline btn-sm">Hariri</button></td></tr>
+            <tr><td>2</td><td>Kiswahili: Nomino ya 'mtu' ni nini?</td><td>Kiswahili</td><td style="color:var(--green);">A</td><td><button class="btn btn-outline btn-sm">Hariri</button></td></tr>
+            <tr><td>3</td><td>Maji yanachemka kwa joto la...?</td><td>Sayansi</td><td style="color:var(--green);">C (100°C)</td><td><button class="btn btn-outline btn-sm">Hariri</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================ MODALS ================ -->
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <h2>🎓 Jisajili Bure</h2>
+    <p>Unda akaunti yako na uanze kujifunza leo!</p>
+    <div class="form-row">
+      <div class="form-group"><label>Jina la Kwanza</label><input type="text" placeholder="Amina"></div>
+      <div class="form-group"><label>Jina la Familia</label><input type="text" placeholder="Hassan"></div>
+    </div>
+    <div class="form-group"><label>Barua Pepe</label><input type="email" placeholder="amina@mfano.com"></div>
+    <div class="form-group"><label>Nywila</label><input type="password" placeholder="Nywila yenye nguvu..."></div>
+    <div class="form-group">
+      <label>Ngazi ya Masomo</label>
+      <select><option>Darasa la Msingi (1-7)</option><option>Sekondari ya Kawaida (Form 1-4)</option><option>Sekondari ya Juu (Form 5-6)</option><option>Chuo Kikuu</option></select>
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;" onclick="doRegister()">✅ Jisajili Sasa</button>
+    <div style="text-align:center;margin-top:16px;font-size:14px;color:var(--muted);">Una akaunti? <span style="color:var(--green);cursor:pointer;font-weight:600;" onclick="closeModal('registerModal');openModal('loginModal')">Ingia hapa</span></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <h2>👋 Karibu Tena</h2>
+    <p>Ingia kwenye akaunti yako ya ElimuHub</p>
+    <div class="form-group"><label>Barua Pepe</label><input type="email" placeholder="amina@mfano.com"></div>
+    <div class="form-group"><label>Nywila</label><input type="password" placeholder="Nywila yako..."></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;"><input type="checkbox" style="width:auto;"> Nikumbuke</label>
+      <span style="color:var(--green);font-size:13px;cursor:pointer;">Umesahau nywila?</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;" onclick="doLogin()">🔑 Ingia</button>
+    <div style="text-align:center;margin-top:12px;font-size:14px;color:var(--muted);">Bonyeza hapa kuingia kama <span style="color:var(--red);cursor:pointer;font-weight:600;" onclick="doAdminLogin()">Msimamizi</span></div>
+    <div style="text-align:center;margin-top:8px;font-size:14px;color:var(--muted);">Huna akaunti? <span style="color:var(--green);cursor:pointer;font-weight:600;" onclick="closeModal('loginModal');openModal('registerModal')">Jisajili bure</span></div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <h2>💳 Malipo ya Salama</h2>
+    <p>Lipa kwa <strong id="payPlan">Wiki Moja</strong> — <strong id="payAmount">Tsh 2,000</strong></p>
+
+    <div style="margin-bottom:20px;">
+      <label style="margin-bottom:12px;display:block;">Chagua Njia ya Malipo</label>
+      <div class="payment-method selected" onclick="selectPayment(this,'M-Pesa')">
+        <div class="payment-logo mpesa">M</div>
+        <div><div style="font-weight:600;">M-Pesa</div><div style="font-size:12px;color:var(--muted);">Vodacom Tanzania</div></div>
+      </div>
+      <div class="payment-method" onclick="selectPayment(this,'Tigo Pesa')">
+        <div class="payment-logo tigo">T</div>
+        <div><div style="font-weight:600;">Tigo Pesa</div><div style="font-size:12px;color:var(--muted);">Tigo Tanzania</div></div>
+      </div>
+      <div class="payment-method" onclick="selectPayment(this,'Airtel Money')">
+        <div class="payment-logo airtel">A</div>
+        <div><div style="font-weight:600;">Airtel Money</div><div style="font-size:12px;color:var(--muted);">Airtel Tanzania</div></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Nambari ya Simu yako</label>
+      <div class="phone-input">
+        <div class="country-code">🇹🇿 +255</div>
+        <input type="tel" placeholder="712 345 678" style="flex:1;">
+      </div>
+    </div>
+
+    <div style="background:var(--bg);border-radius:10px;padding:16px;margin-bottom:20px;font-size:14px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>Mpango:</span><span id="payPlanSummary" style="font-weight:600;">Wiki Moja</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span>Kiasi:</span><span id="payAmountSummary" style="font-weight:700;color:var(--green);">Tsh 2,000</span></div>
+      <div class="divider" style="margin:10px 0;"></div>
+      <div style="font-size:12px;color:var(--muted);">📱 Utapata ujumbe wa USSD kwenye simu yako. Thibitisha malipo kwa PIN yako ya M-Pesa.</div>
+    </div>
+
+    <button class="btn btn-gold" style="width:100%;padding:13px;font-size:15px;" onclick="processPayment()">💳 Tuma Ombi la Malipo</button>
+    <button class="btn btn-outline" style="width:100%;margin-top:8px;" onclick="closeModal('paymentModal')">Ghairi</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastMsg">Imefanikiwa!</span>
+</div>
+
+<script>
+// ============ STATE ============
+let currentPage = 'home';
+let currentUser = null;
+let examQuestions = [];
+let currentQ = 0;
+let userAnswers = [];
+let timerInterval = null;
+let timeLeft = 1500;
+let examStartTime = null;
+
+// ============ QUESTIONS DB ============
+const questionsDB = [
+  { q:"Hesabu ya 15 × 24 = ?", opts:["180","360","350","400"], ans:1, exp:"15 × 24 = 15 × 20 + 15 × 4 = 300 + 60 = 360. Jibu sahihi ni B." },
+  { q:"Maji yanachemka kwa joto la ngapi?", opts:["0°C","50°C","100°C","75°C"], ans:2, exp:"Maji yanachemka kwa 100°C (212°F) kwenye kiwango cha kawaida cha bahari. Jibu ni C." },
+  { q:"Tanzania ilipata uhuru mwaka gani?", opts:["1963","1961","1964","1960"], ans:1, exp:"Tanzania Bara (Tanganyika) ilipata uhuru tarehe 9 Desemba 1961 kutoka kwa Uingereza. Jibu ni B." },
+  { q:"Neno 'haraka' ni aina gani ya neno?", opts:["Nomino","Kivumishi","Kielelezo","Kitenzi"], ans:2, exp:"'Haraka' ni kielelezo (adverb) kinachoonyesha jinsi jambo linavyofanyika. Jibu ni C." },
+  { q:"Mraba wa 9 ni nani?", opts:["18","27","81","72"], ans:2, exp:"9² = 9 × 9 = 81. Mraba wa nambari unafanywa kwa kuizidisha nambari yenyewe. Jibu ni C." },
+  { q:"Nguvu inayoshikilia sayari katika obiti yake inaitwa nini?", opts:["Nguvu ya umeme","Nguvu ya uvutano","Nguvu ya moto","Nguvu ya upepo"], ans:1, exp:"Nguvu ya uvutano (gravity) ndiyo inayoshikilia sayari katika obiti yake kuzunguka jua. Jibu ni B." },
+  { q:"Nchi ya Kenya ina mji mkuu gani?", opts:["Mombasa","Kisumu","Nairobi","Nakuru"], ans:2, exp:"Mji mkuu wa Kenya ni Nairobi. Nairobi pia ni mji mkubwa zaidi nchini Kenya. Jibu ni C." },
+  { q:"Seli ya mmea ina sehemu gani ambayo seli ya mnyama haina?", opts:["Kiini","Ukuta wa seli","Mitochondria","Ribosomu"], ans:1, exp:"Seli ya mmea ina ukuta wa seli (cell wall) uliofanywa kwa selulosi ambao seli ya mnyama hana. Jibu ni B." },
+  { q:"2/3 + 1/4 = ?", opts:["3/7","11/12","3/12","7/12"], ans:1, exp:"2/3 + 1/4: Kawaida ya 3 na 4 ni 12. Kwa hivyo 8/12 + 3/12 = 11/12. Jibu ni B." },
+  { q:"Bahari kubwa zaidi duniani ni ipi?", opts:["Bahari ya Hindi","Bahari ya Atlantiki","Bahari ya Pasifiki","Bahari ya Aktiki"], ans:2, exp:"Bahari ya Pasifiki ndiyo kubwa zaidi duniani, inayochukua takriban nusu ya maji yote ya bahari. Jibu ni C." }
+];
+
+// ============ NAVIGATION ============
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  currentPage = page;
+  closeAllNotif();
+  window.scrollTo(0,0);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', function(e) {
+    if(e.target === this) this.classList.remove('open');
+  });
+});
+
+// ============ NOTIFICATIONS ============
+function toggleNotif() {
+  document.getElementById('notifPanel').classList.toggle('open');
+}
+function closeAllNotif() {
+  document.getElementById('notifPanel').classList.remove('open');
+}
+
+// ============ AUTH ============
+function doRegister() {
+  closeModal('registerModal');
+  currentUser = { name: 'Mwanafunzi Mpya', email: 'user@elimu.tz', plan: 'bure' };
+  updateNavForUser();
+  showPage('profile');
+  showToast('Umejisajili kikamilifu! Karibu ElimuHub 🎉', 'success');
+}
+
+function doLogin() {
+  closeModal('loginModal');
+  currentUser = { name: 'Amina Hassan', email: 'amina@elimu.tz', plan: 'premium' };
+  updateNavForUser();
+  showPage('profile');
+  showToast('Umeingia kikamilifu! Karibu tena ✓', 'success');
+}
+
+function doAdminLogin() {
+  closeModal('loginModal');
+  currentUser = { name: 'Admin', role: 'admin' };
+  updateNavForAdmin();
+  showPage('admin');
+  showToast('Umeingia kama Msimamizi ✓', 'success');
+}
+
+function updateNavForUser() {
+  document.getElementById('navRight').innerHTML = `
+    <button class="btn btn-outline" onclick="toggleNotif()">🔔</button>
+    <button class="btn btn-outline" onclick="showPage('profile')">👤 Amina</button>
+    <button class="btn btn-gold" onclick="showPage('pricing')">⭐ Premium</button>
+    <button class="btn btn-outline" onclick="logoutUser()">Toka</button>
+  `;
+}
+function updateNavForAdmin() {
+  document.getElementById('mainNav').innerHTML = `<span style="background:var(--red-light);color:var(--red);padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;">🔐 Admin Mode</span>`;
+  document.getElementById('navRight').innerHTML = `<button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Toka</button>`;
+}
+function logoutUser() { currentUser=null; document.getElementById('navRight').innerHTML=`<button class="btn btn-outline" onclick="openModal('loginModal')">Ingia</button><button class="btn btn-primary" onclick="openModal('registerModal')">Jisajili Bure</button>`; document.getElementById('mainNav').innerHTML=`<button class="nav-link" onclick="showPage('home')">Nyumbani</button><button class="nav-link" onclick="showPage('subjects')">Masomo</button><button class="nav-link" onclick="showPage('materials')">Vifaa</button><button class="nav-link" onclick="showPage('pricing')">Bei &amp; Mpango</button>`; showPage('home'); showToast('Umetoka kikamilifu',''); }
+function logoutAdmin() { logoutUser(); }
+
+// ============ EXAM ============
+function openExam(subject) {
+  document.getElementById('examSubject').textContent = subject;
+  examQuestions = [...questionsDB].sort(() => Math.random() - 0.5).slice(0, 10);
+  currentQ = 0;
+  userAnswers = new Array(10).fill(null);
+  timeLeft = 1500;
+  examStartTime = Date.now();
+  showPage('exam');
+  renderQuestion();
+  startTimer();
+}
+
+function startDemo() {
+  openExam('Hisabati — Demo PSLE');
+}
+
+function renderQuestion() {
+  const q = examQuestions[currentQ];
+  const letters = ['A','B','C','D'];
+  document.getElementById('examProgress').textContent = `Swali ${currentQ+1} / ${examQuestions.length}`;
+  document.getElementById('examProgressBar').style.width = ((currentQ+1)/examQuestions.length*100)+'%';
+  document.getElementById('prevBtn').style.display = currentQ > 0 ? 'block' : 'none';
+  document.getElementById('nextBtn').textContent = currentQ === examQuestions.length-1 ? '✅ Maliza Mtihani' : 'Swali Lijalo →';
+
+  document.getElementById('questionArea').innerHTML = `
+    <div class="question-card">
+      <div class="question-num">SWALI ${currentQ+1} KATI YA ${examQuestions.length}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((opt,i) => `
+          <div class="option ${userAnswers[currentQ]===i?'selected':''}" onclick="selectAnswer(${i})">
+            <div class="option-letter">${letters[i]}</div>
+            ${opt}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function selectAnswer(idx) {
+  userAnswers[currentQ] = idx;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if(currentQ < examQuestions.length-1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    finishExam();
+  }
+}
+
+function prevQuestion() {
+  if(currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft/60), s = timeLeft%60;
+    const el = document.getElementById('examTimer');
+    el.textContent = `${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+    el.className = 'timer' + (timeLeft < 300 ? ' warning' : '');
+    if(timeLeft <= 0) { clearInterval(timerInterval); finishExam(); }
+  }, 1000);
+}
+
+function finishExam() {
+  clearInterval(timerInterval);
+  const elapsed = Math.round((Date.now() - examStartTime) / 1000);
+  const em = Math.floor(elapsed/60), es = elapsed%60;
+  let correct = 0;
+  examQuestions.forEach((q,i) => { if(userAnswers[i]===q.ans) correct++; });
+  const pct = Math.round(correct/examQuestions.length*100);
+  const letters = ['A','B','C','D'];
+
+  document.getElementById('resultPct').textContent = pct+'%';
+  document.getElementById('resultTitle').textContent = pct>=80 ? '🎉 Hongera! Umefanya Vizuri Sana!' : pct>=60 ? '👍 Vizuri! Endelea Kujifunza!' : '💪 Jaribu Tena! Unaweza!';
+  document.getElementById('resultSub').textContent = `Umepata ${correct}/${examQuestions.length} — ${document.getElementById('examSubject').textContent}`;
+  document.getElementById('resCorrect').textContent = correct;
+  document.getElementById('resWrong').textContent = examQuestions.length - correct;
+  document.getElementById('resTime').textContent = `${em<10?'0'+em:em}:${es<10?'0'+es:es}`;
+
+  let fb = '';
+  examQuestions.forEach((q,i) => {
+    const isCorrect = userAnswers[i] === q.ans;
+    const userAns = userAnswers[i] !== null ? letters[userAnswers[i]] : 'Haikujibiwa';
+    fb += `
+      <div class="feedback-card ${isCorrect?'feedback-correct':'feedback-wrong'}">
+        <div style="font-weight:600;font-size:14px;">${isCorrect?'✓':'✗'} Swali ${i+1}: ${q.q}</div>
+        <div style="font-size:13px;margin-top:6px;">Jibu lako: <b>${userAns}</b> ${isCorrect ? '— Sahihi! ✓' : `— Kosa! Jibu sahihi: <b>${letters[q.ans]}) ${q.opts[q.ans]}</b>`}</div>
+        ${!isCorrect ? `<div class="feedback-explain">📖 Maelezo: ${q.exp}</div>` : ''}
+      </div>
+    `;
+  });
+  document.getElementById('feedbackArea').innerHTML = fb;
+  showPage('results');
+}
+
+// ============ ADMIN ============
+function showAdminSection(section, el) {
+  document.querySelectorAll('[id^="admin-"]').forEach(s => s.style.display='none');
+  document.getElementById('admin-'+section).style.display='block';
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ============ PAYMENT ============
+function openPayment(plan, amount) {
+  document.getElementById('payPlan').textContent = plan;
+  document.getElementById('payAmount').textContent = 'Tsh ' + amount;
+  document.getElementById('payPlanSummary').textContent = plan;
+  document.getElementById('payAmountSummary').textContent = 'Tsh ' + amount;
+  openModal('paymentModal');
+}
+
+function selectPayment(el, method) {
+  document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function processPayment() {
+  closeModal('paymentModal');
+  showToast('Ombi la malipo limetumwa! Thibitisha kwenye simu yako 📱', 'success');
+  setTimeout(() => showToast('✅ Malipo yamekamilika! Ufikiaji umefunguliwa', 'success'), 3000);
+}
+
+function requirePayment() {
+  openPayment('Siku Moja', '500');
+}
+
+// ============ MATERIALS ============
+function downloadMaterial(name, type) {
+  if(type === 'bure') {
+    showToast(`Inakupakua: ${name} ⬇️`, 'success');
+  } else {
+    openPayment('Kifaa Kimoja', '500');
+  }
+}
+
+// ============ FILTERS ============
+function filterSubjects() {
+  const search = document.getElementById('subjectSearch').value.toLowerCase();
+  document.querySelectorAll('#subjectsGrid .card').forEach(card => {
+    const name = card.querySelector('.subject-name').textContent.toLowerCase();
+    card.style.display = name.includes(search) ? 'block' : 'none';
+  });
+}
+
+function setTab(el, level) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  showToast(`Inaonyesha masomo ya ${level}`, '');
+}
+
+// ============ TOAST ============
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  const m = document.getElementById('toastMsg');
+  m.textContent = msg;
+  t.className = 'toast ' + (type||'');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Close notif on outside click
+document.addEventListener('click', function(e) {
+  const panel = document.getElementById('notifPanel');
+  if(panel.classList.contains('open') && !panel.contains(e.target) && !e.target.classList.contains('notif-badge')) {
+    panel.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
